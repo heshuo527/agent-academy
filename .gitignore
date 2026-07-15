@@ -1,0 +1,18 @@
+# dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# build output（部署用 gh-pages 分支单独管理）
+out/
+.next/
+dist/
+
+# misc
+*.log
+!monitor.log
+.env*.local
+.DS_Store
+*.tsbuildinfo
+next-env.d.ts
+coverage/
