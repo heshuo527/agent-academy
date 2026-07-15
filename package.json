@@ -2,7 +2,7 @@
   "name": "agent-academy",
   "version": "0.1.0",
   "private": true,
-  "description": "碎片化趣味学习 AI-Agent 高频面试题 H5",
+  "description": "\u788e\u7247\u5316\u8da3\u5473\u5b66\u4e60 AI-Agent \u9ad8\u9891\u9762\u8bd5\u9898 H5",
   "scripts": {
     "dev": "next dev -p 3001",
     "build": "next build",
@@ -10,7 +10,9 @@
     "lint": "next lint",
     "test": "vitest run",
     "test:watch": "vitest",
-    "health": "node scripts/health.mjs"
+    "health": "node scripts/health.mjs",
+    "deploy": "next build && gh-pages -d out -m 'Deploy [skip ci]'",
+    "predeploy": "next build"
   },
   "dependencies": {
     "next": "14.2.13",
