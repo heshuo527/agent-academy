@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background: radial-gradient(1200px 800px at 80% -10%, rgba(168, 85, 247, 0.18), transparent 60%),
+    radial-gradient(900px 700px at -10% 100%, rgba(34, 211, 238, 0.12), transparent 60%),
+    #0a0a14;
+  color: #f4f4f5;
+  min-height: 100%;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 移动端基础 */
+* {
+  box-sizing: border-box;
+}
+
+button {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* 隐藏滚动条但保留滚动 */
+.scrollbar-hidden::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hidden {
+  scrollbar-width: none;
+}
+
+/* 玻璃面板 */
+.glass {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.01));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* 选择文本高亮 */
+::selection {
+  background: rgba(34, 211, 238, 0.35);
+  color: #fff;
+}
