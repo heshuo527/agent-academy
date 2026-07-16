@@ -6,6 +6,7 @@ import { ALL_QUESTIONS } from "@/data/questions";
 import { TOPICS } from "@/data/topics";
 import { sortByDue } from "@/lib/srs";
 import { Clock } from "lucide-react";
+import GlossaryTooltip from "@/components/GlossaryTooltip";
 
 export default function ReviewPage() {
   const srs = useProgress((s) => s.srs);
@@ -95,7 +96,7 @@ export default function ReviewPage() {
       {revealed && (
         <div className="mt-4 rounded-2xl border border-accent-purple/30 bg-accent-purple/10 p-4">
           <div className="text-sm font-semibold text-accent-purple">📖 解析</div>
-          <p className="mt-2 text-sm leading-relaxed text-ink-mid">{q.explanation}</p>
+          <div className="mt-2 text-sm leading-relaxed text-ink-mid"><GlossaryTooltip text={q.explanation} /></div>
         </div>
       )}
 

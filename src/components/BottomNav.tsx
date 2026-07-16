@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Home, BookOpen, Code, Map, BarChart3 } from "lucide-react";
+import { Home, BookOpen, Code, Map, BarChart3, Lightbulb } from "lucide-react";
 import clsx from "clsx";
 
 const TABS = [
@@ -10,6 +10,7 @@ const TABS = [
   { href: "/learn", label: "学习", icon: BookOpen },
   { href: "/code", label: "代码", icon: Code },
   { href: "/map", label: "图谱", icon: Map },
+  { href: "/scenarios", label: "场景", icon: Lightbulb },
   { href: "/profile", label: "我的", icon: BarChart3 }
 ];
 

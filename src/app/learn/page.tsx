@@ -1,5 +1,5 @@
 "use client";
-import { useState, useMemo, Suspense } from "react";
+import { memo, useState, useMemo, Suspense } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -8,6 +8,7 @@ import { useProgress } from "@/store/progress";
 import { TOPICS } from "@/data/topics";
 import { getQuestionsByTopic } from "@/data/questions";
 import { shuffle } from "@/lib/shuffle";
+import GlossaryTooltip from "@/components/GlossaryTooltip";
 import type { Question } from "@/types";
 
 function LearnPageInner() {
@@ -155,14 +156,14 @@ function LearnPageInner() {
           <AnimatePresence mode="wait">
             <motion.div key={q.id} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} className="mt-5">
               <div className="rounded-2xl border border-white/10 bg-bg-card p-5">
-                <p className="text-base leading-relaxed text-ink-high">{q.question}</p>
+                <div className="text-base leading-relaxed text-ink-high"><GlossaryTooltip text={q.question} /></div>
                 <div className="mt-5">{renderOpts()}</div>
               </div>
               {revealed && (
                 <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
                   className="mt-4 rounded-2xl border border-accent-purple/30 bg-accent-purple/10 p-4">
                   <div className="text-sm font-semibold text-accent-purple">📖 解析</div>
-                  <p className="mt-2 text-sm leading-relaxed text-ink-mid">{q.explanation}</p>
+                  <div className="mt-2 text-sm leading-relaxed text-ink-mid"><GlossaryTooltip text={q.explanation} /></div>
                 </motion.div>
               )}
             </motion.div>
